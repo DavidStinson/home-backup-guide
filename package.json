@@ -1,0 +1,32 @@
+{
+  "name": "home-backup-guide",
+  "private": true,
+  "type": "module",
+  "description": "Dev tools for the home backup power guide. The site itself (site/) has no build step and no dependencies.",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "serve": "python3 -m http.server 8766 --bind 127.0.0.1",
+    "test": "node --test \"test/**/*.test.js\"",
+    "types": "tsc --noEmit -p .",
+    "lint": "oxlint --type-aware",
+    "mutate": "stryker run"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/tap-runner": "10.1.1",
+    "@types/node": "24.19.4",
+    "fast-check": "4.11.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.0",
+    "pngjs": "7.0.0",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "@axe-core/playwright": {
+      "playwright-core": "$playwright"
+    }
+  }
+}

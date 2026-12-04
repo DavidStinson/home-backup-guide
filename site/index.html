@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home backup power: what to look for</title>
+<meta name="description" content="A guide to choosing backup power for a home: how big, how it connects, what it costs, and who installs it near Montgomery, Texas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="ui/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<header class="topbar">
+  <div class="wrap"><a class="brand" href="#top">Home backup power</a></div>
+</header>
+<nav class="subnav" aria-label="Sections">
+  <div class="wrap">
+    <div class="nav">
+      <a href="#fit-section">What fits</a>
+      <a href="#how-long">How long</a>
+      <a href="#startup">Startup power</a>
+      <a href="#connect">Connecting</a>
+      <a href="#options">Options</a>
+      <a href="#recharging">Recharging</a>
+      <a href="#safety">Safety</a>
+      <a href="#cost">Cost</a>
+      <a href="#installer">Installers</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="opening wrap" id="top">
+  <h1>Home backup power: what to look for</h1>
+  <p class="lede">Backup power keeps part of your home running when the grid goes down. Answer a few questions and this page suggests the kind of setup that fits, then explains how to judge one before you buy.</p>
+</section>
+
+<section class="wrap section" id="fit-section" aria-labelledby="fit-h">
+  <h2 id="fit-h">What fits your home</h2>
+  <div class="fit-grid">
+    <form id="fitForm" class="fit-form">
+      <fieldset class="q q-appliances">
+        <legend>What do you want to keep running?</legend>
+        <p class="hint">Pick everything you'd want on at the same time.</p>
+        <div class="choices choices-appliances" id="applianceChoices"></div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>How long an outage should it cover?</legend>
+        <p class="hint" data-cite="entergy-beryl entergy-beryl-week communityimpact-beryl ferc-uri ferc-nerc-uri-report">After Hurricane Beryl in July 2024, about 4 in 5 Entergy Texas customers had power back within four&nbsp;days, and about 97% within a week. About 700 were still out after nine&nbsp;days. In the February 2021 freeze, some Texans were without power for up to four&nbsp;days.</p>
+        <div class="choices choices-row">
+          <label class="choice"><input type="radio" name="outage" value="one-day"><span>1&nbsp;day</span></label>
+          <label class="choice"><input type="radio" name="outage" value="three-days"><span>3&nbsp;days</span></label>
+          <label class="choice"><input type="radio" name="outage" value="five-days"><span>5&nbsp;days</span></label>
+          <label class="choice"><input type="radio" name="outage" value="week"><span>A week or more</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>Should it come on by itself?</legend>
+        <p class="hint">Some setups take over by themselves. Others need you to keep them charged ahead of time, move them into place and plug them in, and watch how much charge is left.</p>
+        <div class="choices choices-row">
+          <label class="choice"><input type="radio" name="switchover" value="automatic"><span>Yes, by itself</span></label>
+          <label class="choice"><input type="radio" name="switchover" value="manual-ok"><span>Some setting up is OK</span></label>
+          <label class="choice"><input type="radio" name="switchover" value="unsure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>Does the house have natural gas?</legend>
+        <p class="hint">A gas meter outside, or a gas stove or water heater, means it does.</p>
+        <div class="choices choices-row">
+          <label class="choice"><input type="radio" name="gas" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="gas" value="no"><span>No</span></label>
+          <label class="choice"><input type="radio" name="gas" value="unsure"><span>Not sure</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>Are you getting the <span class="nw">Plug-in</span> RAV4?</legend>
+        <div class="choices choices-row">
+          <label class="choice"><input type="radio" name="rav4" value="yes"><span>Yes</span></label>
+          <label class="choice"><input type="radio" name="rav4" value="no"><span>No</span></label>
+          <label class="choice"><input type="radio" name="rav4" value="maybe"><span>Maybe</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q q-budget">
+        <legend>About how much would you spend, installed?</legend>
+        <div class="choices choices-budget" id="budgetChoices"></div>
+      </fieldset>
+    </form>
+    <div class="fit-side">
+      <div id="fit" class="fit-result"></div>
+      <p id="fitResult" class="sr-only" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="how-long" aria-labelledby="how-long-h">
+  <h2 id="how-long-h">How long it lasts</h2>
+  <div class="reading">
+    <p>Two numbers decide how long a battery lasts. Watts measure how much power something draws right now. Kilowatt-hours (kWh) measure how much energy a battery holds. A 1,000&nbsp;watt load running for one hour uses 1&nbsp;kWh.</p>
+    <p data-cite="toyota-jp-rav4-phev">Pick appliances above and this chart shows how long each kind of setup would keep them running. It assumes you start everything as soon as the power goes out, so the things you use only part of the day come first. It counts only 80% of a portable station's listed capacity, because some is lost turning the battery's power into household power. For the RAV4 it also counts a full tank of gas, since the engine recharges the battery when it runs low. That part follows Toyota Japan's rating for this car.</p>
+  </div>
+  <div id="runtime" class="runtime"></div>
+  <details class="basis reading">
+    <summary>How the appliance numbers are worked out</summary>
+    <p data-cite="honda dr-worksheet champion">Running figures come from generator makers' wattage tables, which disagree with each other. Where they differ, this page uses the highest, so it errs toward needing more power. Starting figures come from Honda's table. The label on your own appliance is the best number.</p>
+    <ul id="applianceNotes"></ul>
+  </details>
+</section>
+
+<section class="wrap section" id="startup" aria-labelledby="startup-h">
+  <h2 id="startup-h">Startup power</h2>
+  <div class="reading">
+    <p data-cite="honda">A motor needs a burst of power for a second or two as it starts. A fridge that runs on about 192&nbsp;watts can need 1,200&nbsp;watts for that moment.</p>
+    <p>So every setup has two power numbers: what it can give steadily, and what it can give for a moment. Both have to be big enough for everything you run at once.</p>
+    <h3>Central air is the big one</h3>
+    <p data-cite="goodman-glxs3b">Central air runs on 240&nbsp;volts, and its compressor pulls a large current as it starts. The number to look for is the LRA (<span class="nw">locked-rotor</span> amps) on the label of the outdoor unit. Goodman's 4-ton unit lists 127.7&nbsp;amps, and its 3-ton unit lists 83.3&nbsp;amps.</p>
+    <p data-cite="tesla-pw3 tesla-pw3-loads franklin-apower2 enphase-5p">Home batteries say how large a motor they can start. One Tesla Powerwall&nbsp;3 starts up to 185&nbsp;amps, and so does one FranklinWH aPower&nbsp;2. One Enphase IQ Battery&nbsp;5P starts up to 48&nbsp;amps. Tesla says its figures add up, so two Powerwall&nbsp;3 units start up to 370&nbsp;amps. FranklinWH gives a figure for one aPower&nbsp;2 only, so for two or three batteries this guide counts 185&nbsp;amps.</p>
+    <p data-cite="microair-easystart">A soft starter is a small add-on for the air conditioner that softens that burst. Micro-Air says its EasyStart cuts starting current by up to 75%. Ask an installer whether one would let a smaller setup start your air conditioner.</p>
+    <p data-cite="generac-spec">Generac's spec sheet gives no figure for starting central air. For a generator, ask the installer to size it from the LRA on your air conditioner's label.</p>
+  </div>
+</section>
+<section class="wrap section" id="connect" aria-labelledby="connect-h">
+  <h2 id="connect-h">How it connects to your house</h2>
+  <div class="reading">
+    <p>There are four ways to connect backup power. The simplest runs only what you plug in; the most complete runs the whole house. Running more of the house usually costs more.</p>
+    <ul class="ways">
+      <li><h3>Extension cords</h3><p>Plug the fridge or a lamp straight into a battery's outlets. No electrician is needed, and only what is plugged in runs.</p></li>
+      <li><h3>A manual transfer switch</h3><p data-cite="homeadvisor-generator">An electrician puts a switch beside your breaker panel that feeds chosen circuits from the battery or generator. You flip it by hand. HomeAdvisor puts these switches at $500 to $2,000.</p></li>
+      <li><h3>An automatic switch for chosen circuits</h3><p data-cite="ecoflow-shp2">Some battery brands sell a panel that does the switching for you. EcoFlow's Smart Home Panel&nbsp;2 costs $1,499, covers 12&nbsp;circuits and switches over by itself in about 20&nbsp;milliseconds.</p></li>
+      <li><h3>A <span class="nw">whole-house</span> automatic switch</h3><p data-cite="tesla-pw3-design generac-spec generac-7326 generac-7261">A home battery or standby generator for the whole house needs one. When the grid fails, it cuts the house off from the grid and switches over on its own. A Generac generator waits 10&nbsp;seconds before it starts, in case the power comes right back. A home battery's switch is part of installing it: Tesla puts one in with every Powerwall&nbsp;3 set up for backup. A generator's switch can cost extra: Generac lists its 24&nbsp;kW generator at $6,729 alone and $7,789 with the switch. The cost on the generator's card below counts the switch.</p></li>
+    </ul>
+    <aside class="warning" aria-labelledby="backfeed-h">
+      <h3 id="backfeed-h">Never power the house through a wall outlet</h3>
+      <p data-cite="cpsc-generators">Plugging a generator or battery into a wall outlet to feed the house is called backfeeding. It can electrocute utility workers and neighbors on the same transformer, and it bypasses your breakers.</p>
+      <p data-cite="cpsc-male-cords">In March 2026 the CPSC told people to stop using and throw away <span class="nw">male-to-male</span> extension cords, which are sold for this.</p>
+    </aside>
+    <h3>Permits and licenses</h3>
+    <p data-cite="city-permits">The City of Montgomery requires a permit to install or replace any electrical, gas or mechanical equipment.</p>
+    <p data-cite="tx-occ-1305">Texas law requires a licensed electrician for electrical work. The exemption for homeowners covers only work that a city ordinance doesn't regulate, so inside the city, ask the city before doing any wiring yourself.</p>
+    <h3>Your breaker panel</h3>
+    <p data-cite="cpsc-fpe">A panel from the late 1980s is worth having an electrician look at before adding a switch. If it says Federal Pacific or Zinsco, mention that when you get quotes. The CPSC closed its review of Federal Pacific breakers in 1983 without deciding whether they are safe, and suggests asking a licensed electrician.</p>
+  </div>
+</section>
+<section class="wrap section" id="options" aria-labelledby="options-h">
+  <h2 id="options-h">Your options compared</h2>
+  <p class="reading">Seven kinds of setup, from a battery you carry to a generator on a pad outside. Every card shows the same facts in the same order. The examples are real products at the price their maker listed; they show the range, not a pick.</p>
+  <div id="setupList" class="setups"></div>
+  <p class="reading note" data-cite="generac-spec">No natural gas? A standby generator can run on propane from a tank instead. Generac's 24&nbsp;kW model gives 24,000&nbsp;watts on propane. It runs only as long as the tank lasts, so someone has to keep it filled.</p>
+</section>
+<section class="wrap section" id="recharging" aria-labelledby="recharging-h">
+  <h2 id="recharging-h">Recharging</h2>
+  <div class="reading">
+    <p>A battery runs out. What matters in a long outage is how it fills up again.</p>
+    <ul class="spaced">
+      <li><b>From the wall.</b> Every battery here refills from the grid once the power is back.</li>
+      <li data-cite="pnnl-pv-outage"><b>From solar panels.</b> Most solar systems tied to the grid shut off in an outage, so they don't send power onto lines where crews are working. Solar helps in an outage only with a battery and a switch that cuts the house off from the grid.</li>
+      <li data-cite="toyota-rav4-phev"><b>From the RAV4.</b> The <span class="nw">Plug-in</span> RAV4 has one 1,500&nbsp;watt outlet in the cargo area. Toyota's site says not to go over 120&nbsp;volts and points to the owner's manual for the rest.</li>
+      <li data-cite="generac-spec"><b>A generator doesn't need recharging.</b> It burns gas from the house's line for as long as the gas flows. Generac's 24&nbsp;kW model uses about 291 cubic feet an hour at full load and 197 at half load.</li>
+    </ul>
+  </div>
+</section>
+<section class="wrap section" id="safety" aria-labelledby="safety-h">
+  <h2 id="safety-h">Heat, safety and where it goes</h2>
+  <div class="reading">
+    <h3>Heat in a Texas garage</h3>
+    <p>Batteries wear out faster when they are hot, and most slow down or stop past a set temperature. Compare a unit's range with your garage on its hottest days.</p>
+    <table class="facts-table">
+      <caption class="sr-only">Temperatures each battery works in</caption>
+      <thead><tr><th scope="col">Battery</th><th scope="col">Works between</th></tr></thead>
+      <tbody>
+        <tr data-cite="tesla-pw3-manual"><th scope="row">Tesla Powerwall&nbsp;3</th><td>&minus;4°F and 122°F, and may slow down above 104°F</td></tr>
+        <tr data-cite="enphase-5p"><th scope="row">Enphase IQ Battery&nbsp;5P</th><td>&minus;4°F and 131°F</td></tr>
+        <tr data-cite="franklin-apower2"><th scope="row">FranklinWH aPower&nbsp;2</th><td>&minus;4°F and 122°F</td></tr>
+        <tr data-cite="ecoflow-deltapro3"><th scope="row">EcoFlow DELTA Pro&nbsp;3</th><td>14°F and 113°F</td></tr>
+        <tr data-cite="jackery-2000v2"><th scope="row">Jackery Explorer 2000&nbsp;v2</th><td>14°F and 113°F</td></tr>
+        <tr data-cite="anker-f3800plus"><th scope="row">Anker SOLIX F3800 Plus</th><td>&minus;4°F and 104°F</td></tr>
+      </tbody>
+    </table>
+    <p data-cite="sandia-degradation">A Sandia National Laboratories study found that temperature changed how fast battery cells wore out, even inside the maker's limits.</p>
+    <p data-cite="ornl-overcharge">Most home batteries now use LFP (lithium iron phosphate) cells. In one lab test that overcharged cells, every NMC cell caught fire or exploded, while the LFP cell gave off heavy smoke but did not burn. Ask which kind a unit uses.</p>
+    <h3>Where a home battery can go</h3>
+    <p data-cite="ul-r328">The 2021 national code for homes (IRC R328 and NFPA&nbsp;855) requires a home battery listed to UL&nbsp;9540. Each unit can hold up to 20&nbsp;kWh. A garage, an outside wall or the ground outside can hold up to 80&nbsp;kWh in all, and a utility closet up to 40&nbsp;kWh.</p>
+    <p data-cite="iaei-ess">On an outside wall, a battery has to be at least 3&nbsp;feet from doors and windows into the house. A closet that holds one can't open into a bedroom.</p>
+    <h3>Generators</h3>
+    <p data-cite="cpsc-winter-2024">Run a portable generator outside, at least 20&nbsp;feet from the house, with the exhaust pointed away. Generators caused 92 carbon monoxide deaths in 2020, more than any other product.</p>
+    <p data-cite="cpsc-generators">Never run one in a garage, even with the door open and fans on. Put in carbon monoxide alarms listed to UL&nbsp;2034, and test them every month.</p>
+  </div>
+</section>
+<section class="wrap section" id="cost" aria-labelledby="cost-h">
+  <h2 id="cost-h">What it really costs</h2>
+  <div class="reading">
+    <h3>Your utility</h3>
+    <p data-cite="city-entergy entergy-battery">Inside the City of Montgomery, the power comes from Entergy Texas. We found no Entergy Texas rebate for buying a battery or generator. It does pay owners of Tesla Powerwall or FranklinWH batteries up to $325 a season to draw on the battery when demand peaks, for about 1.5&nbsp;hours at a time. That program was closed for the season when we checked.</p>
+    <h3>Typical prices</h3>
+    <table class="facts-table">
+      <caption class="sr-only">Typical prices before any credit</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Typical price</th></tr></thead>
+      <tbody>
+        <tr data-cite="energysage-tx"><th scope="row">One home battery in Texas, about 13&nbsp;kWh, installed</th><td>$11,050 to $14,950 (about $1,000 per kWh)</td></tr>
+        <tr data-cite="energysage-cost"><th scope="row">Batteries for the <span class="nw">whole house</span>, national</th><td>About $34,000</td></tr>
+        <tr data-cite="generac-7326"><th scope="row">Generac 24&nbsp;kW generator with its automatic switch</th><td>$7,789 list price</td></tr>
+        <tr data-cite="homeadvisor-generator"><th scope="row">Labor to install a generator</th><td>$1,500 to $5,000</td></tr>
+        <tr data-cite="homeadvisor-generator"><th scope="row">Manual transfer switch</th><td>$500 to $2,000</td></tr>
+      </tbody>
+    </table>
+    <p class="note" data-cite="irs-25d">These prices are before any credit. The federal tax credit for home batteries ended for anything installed after 2025.</p>
+    <h3>Upkeep and warranties</h3>
+    <p data-cite="generac-spec">A standby generator runs itself for 5&nbsp;minutes every week to stay ready. It needs an oil change at least every 2&nbsp;years or 200&nbsp;hours of running.</p>
+    <table class="facts-table">
+      <caption class="sr-only">Warranty by unit</caption>
+      <thead><tr><th scope="col">Unit</th><th scope="col">Warranty</th></tr></thead>
+      <tbody>
+        <tr data-cite="tesla-pw3"><th scope="row">Tesla Powerwall&nbsp;3</th><td>10&nbsp;years</td></tr>
+        <tr data-cite="enphase-5p"><th scope="row">Enphase IQ Battery&nbsp;5P</th><td>15&nbsp;years or 6,000 cycles</td></tr>
+        <tr data-cite="franklin-apower2"><th scope="row">FranklinWH aPower&nbsp;2</th><td>15&nbsp;years or 60 MWh of use</td></tr>
+        <tr data-cite="ecoflow-deltapro3"><th scope="row">EcoFlow DELTA Pro&nbsp;3</th><td>5&nbsp;years</td></tr>
+        <tr data-cite="jackery-2000v2"><th scope="row">Jackery Explorer 2000&nbsp;v2</th><td>5&nbsp;years if bought from Jackery</td></tr>
+        <tr data-cite="generac-spec"><th scope="row">Generac standby generator</th><td>5&nbsp;years, limited</td></tr>
+      </tbody>
+    </table>
+    <h3>When the company goes away</h3>
+    <p data-cite="sunpower-warranty">A warranty is only as good as the company behind it. SunPower went bankrupt in August 2024. The company that bought its name took on none of the existing leases or systems, and sends owners to their lender.</p>
+    <p data-cite="pvtech-sunnova">Sunnova went bankrupt in 2025, and a court approved the sale of its assets. Another company took over servicing its systems.</p>
+    <p data-cite="ftc-solar">With a lease, the payments can rise over time, and ending it early can be hard and expensive.</p>
+  </div>
+</section>
+<section class="wrap section" id="installer" aria-labelledby="installer-h">
+  <h2 id="installer-h">Finding an installer</h2>
+  <div class="reading">
+    <h3>What to check</h3>
+    <ul class="checklist" id="installerChecklist">
+      <li data-cite="tdlr-search tx-occ-1305"><label><input type="checkbox" value="license"><span>An active Texas electrical contractor license (type EC) in the state's license search.</span></label></li>
+      <li><label><input type="checkbox" value="certified"><span>Certified by the maker of the battery or generator you want. The makers' finders below list them.</span></label></li>
+      <li data-cite="city-permits"><label><input type="checkbox" value="permit"><span>They pull the city permit and book the inspection.</span></label></li>
+      <li><label><input type="checkbox" value="service"><span>They service what they install, with a number to call in an outage.</span></label></li>
+      <li data-cite="ftc-solar"><label><input type="checkbox" value="bids"><span>Two or three written bids that list each part and its price.</span></label></li>
+      <li data-cite="tdlr-solar"><label><input type="checkbox" value="final-payment"><span>Final payment only after the work is done and has passed the city inspection.</span></label></li>
+    </ul>
+    <p class="note">Your ticks are saved in this browser on this device.</p>
+    <h3>How to search</h3>
+    <ol class="spaced">
+      <li data-cite="generac-dealers">Generac's <a href="https://www.generac.com/home-standby-generators/home-dealer-locator/">dealer finder</a>: enter 77356. Dealers are ranked from Premier down to Select, and Generac says not every Select dealer installs and services.</li>
+      <li data-cite="tesla-installers">Tesla's <a href="https://www.tesla.com/support/certified-installers?productType=powerwall">Powerwall installer finder</a>: pick Montgomery, TX 77356.</li>
+      <li data-cite="enphase-installers">Enphase's <a href="https://enphase.com/installer-locator">installer finder</a>, for Enphase batteries.</li>
+      <li data-cite="kohler-dealers">Kohler's <a href="https://www.kohlerhomeenergy.rehlko.com/find-a-dealer">dealer finder</a>, for Kohler generators (Kohler is now called Rehlko).</li>
+      <li data-cite="tdlr-search">Then look each company up in the <a href="https://www.tdlr.texas.gov/LicenseSearch/">state license search</a>: choose Electricians, type the start of the company's name, and look for type EC and status Active.</li>
+    </ol>
+    <h3>A shortlist to start from</h3>
+    <p class="note">Checked on 3 December 2026. Each company shows up in a maker's finder for 77356 and holds an active Texas electrical contractor license. This is not an endorsement: we did not look at reviews, and listings change.</p>
+  </div>
+  <ul class="shortlist">
+    <li data-cite="tesla-installers generac-dealers tdlr-search"><h4>BrightWire Electrical Solutions</h4><p class="where">Montgomery</p><p>Tesla Powerwall certified; Generac Select dealer.</p><p>License EC&nbsp;37369, active.</p><p>The only local company found in both a battery and a generator program. It has no website, so ask whether it services what it installs.</p></li>
+    <li data-cite="generac-dealers tdlr-search"><h4>Power Worx</h4><p class="where">Montgomery</p><p>Generac Select dealer.</p><p>License EC&nbsp;37502, active.</p><p>Its site lists generator installation and service, and names Montgomery in its area.</p></li>
+    <li data-cite="generac-dealers tdlr-search"><h4>Texas Generator Solutions</h4><p class="where">Conroe</p><p>Generac Premier dealer.</p><p>License EC&nbsp;37154, active.</p><p>Offers maintenance plans and warranty repairs.</p></li>
+    <li data-cite="generac-dealers kohler-dealers tdlr-search"><h4>ARK Generator Services</h4><p class="where">Conroe</p><p>Generac Elite Plus dealer; Kohler Titanium dealer.</p><p>License EC&nbsp;19700, held by W&amp;A Electric Service at the same address.</p><p>The license matches by address and phone, not by name, so confirm it with them. Lists emergency service at any hour.</p></li>
+    <li data-cite="generac-dealers kohler-dealers tdlr-search"><h4>Collaborative Services</h4><p class="where">New Waverly</p><p>Generac Premier dealer; Kohler Titanium dealer.</p><p>License EC&nbsp;34791, active.</p><p>Offers installs, repairs and routine inspections. Its site names Conroe and The Woodlands but not Montgomery.</p></li>
+    <li data-cite="generac-dealers tdlr-search"><h4>Texas Star Power Services</h4><p class="where">Plantersville</p><p>Generac Premier dealer.</p><p>License EC&nbsp;33353, active.</p><p>Handles installation, maintenance and monitoring, and lists Montgomery County in its area.</p></li>
+    <li data-cite="tesla-installers enphase-installers tdlr-search"><h4>Solstice Solar</h4><p class="where">Houston</p><p>Tesla Premier installer; Enphase Gold installer.</p><p>License EC&nbsp;35546, active.</p><p>About 45&nbsp;miles away, and its site doesn't name this area, so ask whether it covers Montgomery.</p></li>
+  </ul>
+</section>
+<section class="wrap section" id="red-flags" aria-labelledby="red-flags-h">
+  <h2 id="red-flags-h">Red flags in a sales pitch</h2>
+  <div class="reading">
+    <ul class="spaced">
+      <li data-cite="tdlr-solar ftc-solar">A system that is "free" or very cheap, or pressure to sign today.</li>
+      <li data-cite="tdlr-solar">Asking for your Social Security or bank account number early on.</li>
+      <li data-cite="tdlr-solar">Asking for the full price up front.</li>
+      <li data-cite="tx-ag-solar">Big promises about your electric bill. In April 2026 the Texas Attorney General opened an investigation into four solar sellers over claims about bill savings and contract terms.</li>
+      <li data-cite="ftc-solar">A lease whose payments can go up over time.</li>
+    </ul>
+    <p data-cite="tdlr-solar">In Texas, you have 5 business days to cancel a home solar contract.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap footer" id="sources" aria-labelledby="sources-h">
+  <h2 id="sources-h">Sources</h2>
+  <ol id="sourceList" class="sources"></ol>
+</footer>
+</body>
+</html>

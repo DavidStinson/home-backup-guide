@@ -1,0 +1,221 @@
+/* Styles for index.html. Colors and type sizes are custom properties on :root; dark mode redefines
+   the colors. The tokens start from the RAV4 guide's (its D-010, D-011, D-018 and D-020). */
+:root{
+  --paper:#F6F7F5; --card:#FFFFFF; --ink:#202427; --ink-2:#3F454A; --rule:#D9DDDA;
+  --pick:#E6EEF6; --pick-ink:#1F4F80; --warn:#8A5A00; --warn-soft:#FDF1D2; --no:#5F666C; --no-soft:#EEF0F1;
+  --bar:#2F6699; --bar-soft:#C9DAEC; --mark:#202427;
+  --focus:#1D5FD1;
+  /* The type scale: one size per kind of text (G11). */
+  --t-body:19px; --t-lead:21px; --t-ui:18px; --t-control:17px; --t-note:16px; --t-caption:15px;
+  /* Motion (H-103): durations and easings every transition uses. Closing runs shorter than opening. */
+  --dur-small:200ms; --dur-medium:250ms; --ease-standard:cubic-bezier(.2,0,0,1); --ease-exit:cubic-bezier(.3,0,1,1);
+  --section-gap:120px; --reading:900px; --wide:1420px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#16191B; --card:#1F2326; --ink:#ECEEEC; --ink-2:#AEB5BA; --rule:#343A3F;
+    --pick:#1D2A36; --pick-ink:#9CC3EA; --warn:#F2C14E; --warn-soft:#3A2F14; --no:#9AA1A7; --no-soft:#262B2E;
+    --bar:#7FB0E0; --bar-soft:#2A3B4C; --mark:#ECEEEC;
+    --focus:#8AB4FF; color-scheme:dark;
+  }
+}
+@media (max-width:1099px){:root{--section-gap:96px}}
+@media (max-width:640px){:root{--section-gap:80px; --t-body:18px; --t-lead:19px}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Overpass,"Atkinson Hyperlegible",sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,42px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p,li{text-wrap:pretty}
+p{margin:0 0 .8em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.nw{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;background:var(--card);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:8px}
+
+/* Two page widths (G14): the wrap is the wide width; reading text and its boxes keep the reading width inside it. */
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.section{margin-top:var(--section-gap)}
+.section > h2{margin-bottom:24px}
+.lede{font-size:var(--t-lead);color:var(--ink-2);max-width:var(--reading)}
+.reading{max-width:var(--reading)}
+/* One reading width (H-101), about 73 characters of body text. Text and the boxes it sits in are
+   sized to it, so text always fills its container. */
+p.reading{max-width:var(--reading)}
+.hint{font-size:var(--t-note);color:var(--ink-2);margin:0 0 12px}
+
+/* ---------- top bar and the section nav that sticks under it ---------- */
+.topbar .wrap{display:flex;align-items:center;height:60px}
+.brand{font:800 20px Overpass,sans-serif;white-space:nowrap;text-decoration:none}
+.subnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 6px;margin:0 -6px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:var(--t-note);text-decoration:none;padding:7px 14px;border-radius:999px;white-space:nowrap;color:var(--ink-2)}
+@media (hover:hover){.nav a:hover{background:var(--card);color:var(--ink)}}
+
+.opening{padding-top:56px}
+.opening .lede{margin-top:18px}
+
+/* ---------- the configurator: questions, and the result beside them on a laptop ---------- */
+.fit-grid{display:grid;gap:32px}
+@media (min-width:1100px){
+  .fit-grid{grid-template-columns:minmax(0,1fr) 440px;align-items:start}
+  .fit-side{position:sticky;top:76px}
+}
+.fit-form{display:grid;gap:28px}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q legend{font:700 var(--t-ui)/1.3 Overpass,sans-serif;padding:0;margin-bottom:10px}
+.q legend + .choices{margin-top:0}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.choices-row{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+/* The budget answers (H-106): one per row, then three across once three fit side by side with each
+   amount on one line: the longest label ("Under $50,000", 118px) plus the box's padding, border and
+   radio is 175px, so three and their gaps need 541px of question width. */
+.q-budget{container-type:inline-size}
+.choices-budget{grid-template-columns:minmax(0,1fr)}
+.choices-budget .choice span{white-space:nowrap}
+@container (min-width:544px){.choices-budget{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.q-appliances{container-type:inline-size}
+.choices-appliances{grid-auto-rows:1fr}
+.choice .use{display:block;font-size:var(--t-note);color:var(--ink-2)}
+/* One tile to a row (under two 210px columns and the gap): the time follows the name on its line. */
+@container (max-width:427px){.choice .use{display:inline;margin-left:.4em}}
+.choice{display:flex;align-items:center;gap:10px;font-size:var(--t-control);line-height:1.3;background:var(--card);border:1.5px solid var(--rule);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}
+.choice input{accent-color:var(--pick-ink);width:20px;height:20px;margin:0;flex:none}
+/* One pressed style for every choice (G4). */
+.choice:has(input:checked){background:var(--pick);border-color:var(--pick-ink)}
+.choice:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.choice input:focus-visible{outline:none}
+@media (hover:hover){.choice:hover{border-color:var(--ink-2)}}
+
+/* The result is a box: it is one thing she reads as a unit (the boxes rule). */
+.fit-result{background:var(--card);border-radius:16px;padding:24px;min-height:220px}
+.fit-result .prompt{font-size:var(--t-ui);color:var(--ink-2);margin:0}
+.fit-result h3{margin-bottom:8px}
+.fit-result .label{font-size:var(--t-caption);color:var(--ink-2);margin:0 0 4px}
+.fit-result .runtime-line{font-size:var(--t-ui);margin:0 0 8px}
+/* H-114: her picks against the setup's limits, a line and a bar for each. Amber only when over. */
+.fit-result .pw{margin:4px 0 16px}
+.fit-result .pw-row{margin:0 0 12px}
+.fit-result .pw-num{font-size:var(--t-note);margin:0 0 4px}
+.fit-result .pw-bar{display:block;height:12px;border-radius:6px;background:var(--no-soft);overflow:hidden}
+.fit-result .pw-bar i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.fit-result .pw-bar.over i{background:var(--warn)}
+.fit-result .price{font-size:var(--t-ui);margin:0 0 12px}
+.fit-result ul{margin:0 0 12px;padding-left:1.2em;font-size:var(--t-note)}
+.fit-result li{margin-bottom:4px}
+.fit-result .more{font-size:var(--t-note)}
+.fit-result .also{border-top:1px solid var(--rule);margin-top:16px;padding-top:16px}
+.fit-result details{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px;font-size:var(--t-note)}
+.fit-result summary{cursor:pointer;font-weight:700}
+.fit-result details ul{margin-top:8px}
+.fit-result details li{margin-bottom:8px}
+
+/* ---------- how long it lasts ---------- */
+.runtime{background:var(--card);border-radius:16px;padding:24px;max-width:var(--reading)}
+.runtime .prompt{font-size:var(--t-ui);color:var(--ink-2);margin:0}
+.rt-head{font-size:var(--t-ui);margin:0 0 16px}
+.rt-rows{display:grid;gap:14px}
+.rt-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 16px;align-items:center}
+.rt-name{font-size:var(--t-control);font-weight:700}
+.rt-track{position:relative;height:28px;background:var(--no-soft);border-radius:6px}
+.rt-bar{position:absolute;top:0;bottom:0;left:0;border-radius:6px;background:var(--bar-soft)}
+.rt-bar .rt-low{position:absolute;top:0;bottom:0;left:0;border-radius:6px;background:var(--bar)}
+.rt-bar .rt-tank{position:absolute;top:0;bottom:0;right:0;border-radius:0 6px 6px 0;background:repeating-linear-gradient(135deg,var(--bar) 0 3px,var(--bar-soft) 3px 8px)}
+.rt-goal{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--mark);border-radius:2px}
+.rt-text{grid-column:2;font-size:var(--t-note);color:var(--ink-2)}
+.rt-note{font-size:var(--t-note);color:var(--ink-2);margin:16px 0 0}
+@media (max-width:640px){.rt-row{grid-template-columns:minmax(0,1fr)}.rt-text{grid-column:1}}
+
+/* ---------- prose sections ---------- */
+h4{font-size:var(--t-ui);font-weight:700}
+.reading > h3{margin:40px 0 12px}
+.reading > h3:first-child{margin-top:0}
+.note{font-size:var(--t-note);color:var(--ink-2)}
+.spaced{padding-left:1.3em;margin:0 0 1em}
+.spaced li{margin-bottom:10px}
+/* Each section's sources (H-103): a button that opens a list, one source per line. The panel grows
+   from the button; with reduced motion it opens at once. Closed, its links leave the tab order. */
+.cite-list{margin-top:24px;max-width:var(--reading);font-size:var(--t-caption);color:var(--ink-2)}
+.cite-toggle{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.cite-toggle::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-1px) rotate(-45deg)}
+.cite-toggle[aria-expanded="true"]::before{transform:translateY(-3px) rotate(45deg)}
+.cite-panel{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0}
+.cite-toggle[aria-expanded="true"] + .cite-panel{grid-template-rows:1fr;visibility:visible;opacity:1}
+.cite-panel > div{overflow:hidden;min-height:0}
+.cite-panel ul{margin:6px 0 0;padding-left:1.2em}
+.cite-panel li{margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){
+  .cite-toggle::before{transition:transform var(--dur-small) var(--ease-standard)}
+  .cite-panel{transition:grid-template-rows var(--dur-small) var(--ease-exit),opacity var(--dur-small) linear,visibility var(--dur-small)}
+  .cite-toggle[aria-expanded="true"] + .cite-panel{transition:grid-template-rows var(--dur-medium) var(--ease-standard),opacity var(--dur-medium) linear,visibility var(--dur-medium)}
+}
+.src{font-size:var(--t-caption);color:var(--ink-2)}
+details.basis{margin-top:20px;font-size:var(--t-note)}
+details.basis summary{cursor:pointer;font-weight:700;font-size:var(--t-note)}
+details.basis ul{padding-left:1.2em;margin:10px 0 0}
+details.basis li{margin-bottom:8px}
+details.basis > p{margin-top:10px}
+
+/* The four ways to connect, numbered, simplest first. */
+.ways{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:20px}
+.ways h3{font-size:var(--t-lead);margin:2px 0 4px}
+.ways p{margin:0}
+
+/* A safety warning is one thing to read as a unit, so it is a box (the boxes rule). */
+.warning{max-width:var(--reading);background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:10px;padding:20px 24px;margin:0 0 32px}
+.warning h3{font-size:var(--t-lead);margin-bottom:8px}
+.warning p:last-child{margin-bottom:0}
+
+/* Two-column fact tables: the name, then its figure. */
+.facts-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:var(--t-note)}
+.facts-table th,.facts-table td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+.facts-table thead th{font:700 var(--t-caption) Overpass,sans-serif;color:var(--ink-2);text-transform:none}
+.facts-table tbody th{font-weight:700;width:48%}
+
+/* The installer checklist: real tick boxes, saved in the browser (H-105). */
+.checklist{list-style:none;padding:0;margin:0 0 12px}
+.checklist li{margin-bottom:10px}
+.checklist label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:start;cursor:pointer}
+.checklist input{width:24px;height:24px;margin:.15em 0 0;accent-color:var(--bar)}
+
+/* ---------- the setup cards ---------- */
+.setups{display:grid;gap:20px;margin:8px 0 24px}
+.setup{background:var(--card);border-radius:16px;padding:24px;scroll-margin-top:80px;max-width:var(--reading)}
+.setup-head{display:grid;gap:12px 28px;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;grid-template-areas:"name art" "sum art";align-items:start}
+.setup-head h3{grid-area:name;margin:0}
+.setup-head .art{grid-area:art}
+.setup-head .art img{display:block;width:100%;height:auto}
+.setup .summary{grid-area:sum;margin:0;color:var(--ink-2)}
+/* The drawing sits beside the name only when the card is wide enough to leave the summary a readable column. */
+.setup{container-type:inline-size}
+@container (max-width:760px){.setup-head{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "art" "sum"}}
+.setup .facts{margin:16px 0;display:grid;gap:0}
+.setup .fact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--rule)}
+.setup dt{font-weight:700;font-size:var(--t-note)}
+.setup dd{margin:0;font-size:var(--t-note)}
+.setup h4{margin:20px 0 8px;font-size:var(--t-note)}
+.setup .examples{padding-left:1.2em;margin:0;font-size:var(--t-note)}
+.setup .examples li{margin-bottom:6px}
+@media (max-width:640px){.setup .fact{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- the installer shortlist ---------- */
+.shortlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.shortlist li{background:var(--card);border-radius:14px;padding:20px;font-size:var(--t-note)}
+.shortlist h4{margin-bottom:2px}
+.shortlist .where{color:var(--ink-2);margin-bottom:10px}
+.shortlist p{margin:0 0 6px}
+
+/* ---------- footer ---------- */
+.footer{margin-top:var(--section-gap);padding-bottom:64px}
+.footer h2{margin-bottom:16px}
+.sources{font-size:var(--t-note);color:var(--ink-2);padding-left:1.4em;max-width:var(--reading)}
+.sources li{margin-bottom:6px}
